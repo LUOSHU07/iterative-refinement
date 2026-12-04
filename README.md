@@ -47,7 +47,7 @@ An agent Skill that closes the loop: measurable goals → planned steps → exec
     ├── SKILL.md                  # 主指令（闭环：定标准→局部修复→整体审查→迭代）
     ├── assets/
     │   ├── plan-template.md      # 计划追踪模板（跨会话/高风险时加载）
-    │   └── benchmarks/           # 自检基准（预埋缺陷任务 + 答案 + 评分协议）
+    │   └── benchmarks/           # 13 个预埋缺陷任务 + 答案键 + PROTOCOL.md 评分协议
     └── scripts/
         └── sync-check.ps1        # 维护工具：多副本哈希一致性检查
 ```
