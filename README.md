@@ -33,7 +33,7 @@ An agent Skill that closes the loop: measurable goals → planned steps → exec
 - **功能正确性 100%**：交付脚本全部实跑通过
 - **硬缺陷识别无差异**：SQL 注入、资源泄漏、灾难性抵消、文档假事实等，技能臂与裸跑相同——这部分由模型能力决定
 - **独立批判者 precision**：强模型 20/20，弱模型 10/11；补上自审在数值稳定性维度的盲点（1/5 → 5/5）
-- **规则成本 2,913 字符**：较 v4.1 的 5,849 字符减少 50%，上述召回与功能零损失
+- **规则成本 2,913 字符**：较 v4.1 的 3,706 字符减少 21%，上述召回与功能零损失
 
 完整方法、结果与局限见 [REPORT.md](REPORT.md)；基准任务与评分协议见 `iterative-refinement/assets/benchmarks/`。
 
