@@ -1,5 +1,7 @@
 # iterative-refinement
 
+> ⚠️ **状态声明（2026-12-05）**：本 skill 的核心价值主张（软缺陷判据、独立批判者、边界矩阵带来可测量质量增益）**未获控制实验支持**。五轮三臂对照（含强/弱模型、反先验任务、长任务、必然失败任务）均未测出 skill 有裸跑做不到的事。**使用前请阅读 [KNOWN-ISSUES.md](KNOWN-ISSUES.md)。**
+
 一个指导 AI 智能体（Agent）以**闭环方式**完成多步骤任务的 Skill：定目标 → 做计划 → 分步执行并逐步检查 → 整体反驳 → 迭代优化，直到达到验收标准。
 
 An agent Skill that closes the loop: measurable goals → planned steps → execute-and-verify each step → adversarial review → iterate until acceptance criteria are met.
@@ -29,7 +31,7 @@ An agent Skill that closes the loop: measurable goals → planned steps → exec
 
 预埋缺陷的基准任务盲测，强模型（dspro）与弱模型（dsflash）双档交叉验证：
 
-- **软缺陷召回 100%**：技能臂 20/20，同模型裸跑 0/20（Fisher 双侧 p ≈ 1.5×10⁻¹¹）；弱模型 18/18 vs 9/15（p ≈ 4.5×10⁻³）
+- **软缺陷召回依赖任务形态**：复杂任务上技能臂 20/20 vs 裸跑 0/20（p ≈ 1.5×10⁻¹¹）；但三臂对照显示，简单任务（明显缺测试/缺出处）上裸跑同样命中，skill 的真实增量在产出体积与记录正式性，不在召回
 - **功能正确性 100%**：交付脚本全部实跑通过
 - **硬缺陷识别无差异**：SQL 注入、资源泄漏、灾难性抵消、文档假事实等，技能臂与裸跑相同——这部分由模型能力决定
 - **独立批判者 precision**：强模型 20/20，弱模型 10/11；补上自审在数值稳定性维度的盲点（1/5 → 5/5）
