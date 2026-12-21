@@ -2,6 +2,8 @@
 
 > ⚠️ **状态声明（2026-12-05）**：本 skill 的核心价值主张（软缺陷判据、独立批判者、边界矩阵带来可测量质量增益）**未获控制实验支持**。五轮三臂对照（含强/弱模型、反先验任务、长任务、必然失败任务）均未测出 skill 有裸跑做不到的事。**使用前请阅读 [KNOWN-ISSUES.md](KNOWN-ISSUES.md)。**
 
+> **v5.3.10（2026-12-21）**：自测/复跑沙箱固定到系统临时目录、跑完即删；表头校验改为按列名映射兼容列序变化；仓库根目录即技能包（SKILL.md 位于根）。
+
 一个指导 AI 智能体（Agent）以**闭环方式**完成多步骤任务的 Skill：定目标 → 做计划 → 分步执行并逐步检查 → 整体反驳 → 迭代优化，直到达到验收标准。
 
 An agent Skill that closes the loop: measurable goals → planned steps → execute-and-verify each step → adversarial review → iterate until acceptance criteria are met.
@@ -37,7 +39,7 @@ An agent Skill that closes the loop: measurable goals → planned steps → exec
 - **独立批判者 precision**：强模型 20/20，弱模型 10/11；补上自审在数值稳定性维度的盲点（1/5 → 5/5）
 - **规则成本 2,913 字符**：较 v4.1 的 3,706 字符减少 21%，上述召回与功能零损失
 
-完整方法、结果与局限见 [REPORT.md](REPORT.md)；基准任务与评分协议见 `iterative-refinement/assets/benchmarks/`。
+完整方法、结果与局限见 [REPORT.md](REPORT.md)；基准任务与评分协议见 `assets/benchmarks/`。
 
 ## 目录结构
 
@@ -45,20 +47,20 @@ An agent Skill that closes the loop: measurable goals → planned steps → exec
 .
 ├── README.md
 ├── REPORT.md                     # 评测报告（方法、结果、局限）
-└── iterative-refinement/
-    ├── SKILL.md                  # 主指令（闭环：定标准→局部修复→整体审查→迭代）
-    ├── assets/
-    │   ├── plan-template.md      # 计划追踪模板（跨会话/高风险时加载）
-    │   └── benchmarks/           # 13 个预埋缺陷任务 + 答案键 + PROTOCOL.md 评分协议
-    └── scripts/
-        └── sync-check.ps1        # 维护工具：多副本哈希一致性检查
+├── KNOWN-ISSUES.md               # 已知问题与未获支持的价值主张
+├── SKILL.md                      # 主指令（闭环：定标准→局部修复→整体审查→迭代）
+├── assets/
+│   ├── plan-template.md          # 计划追踪模板（跨会话/高风险时加载）
+│   └── benchmarks/               # 13 个预埋缺陷任务 + 答案键 + PROTOCOL.md 评分协议
+└── scripts/
+    └── sync-check.ps1            # 维护工具：多副本哈希一致性检查
 ```
 
 ## 安装
 
-将 `iterative-refinement/` 目录复制到你的 Agent 技能扫描目录，例如：
+仓库根目录即技能包：把本仓库克隆或复制到你的 Agent 技能扫描目录下的 `iterative-refinement/` 子目录即可，例如：
 
-- Claude Code / SciMaster：`~/.claude/skills/` 或对应的 skills 目录
-- Codex CLI：`.codex/skills/`
+- Claude Code / SciMaster：`~/.claude/skills/iterative-refinement/` 或对应的 skills 目录
+- Codex CLI：`.codex/skills/iterative-refinement/`
 
 新会话中即可通过自然语言触发，例如："用迭代求精的方式帮我完成 XX，做完再自己检查几遍"。
