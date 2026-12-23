@@ -49,11 +49,11 @@ An agent Skill that closes the loop: measurable goals → planned steps → exec
 ├── REPORT.md                     # 评测报告（方法、结果、局限）
 ├── KNOWN-ISSUES.md               # 已知问题与未获支持的价值主张
 ├── SKILL.md                      # 主指令（闭环：定标准→局部修复→整体审查→迭代）
-├── assets/
-│   ├── plan-template.md          # 计划追踪模板（跨会话/高风险时加载）
-│   └── benchmarks/               # 13 个预埋缺陷任务 + 答案键 + PROTOCOL.md 评分协议
-└── scripts/
-    └── sync-check.ps1            # 维护工具：多副本哈希一致性检查
+├── LICENSE                       # 木兰宽松许可证 v2（Mulan PSL 2.0）
+└── assets/
+    ├── plan-template.md          # 计划追踪模板（跨会话/高风险时加载）
+    ├── benchmarks/               # 13 个预埋缺陷任务 + 答案键 + PROTOCOL.md 评分协议
+    └── evaluation/               # 三臂对照实验报告与文献对照（价值层级）
 ```
 
 ## 安装
