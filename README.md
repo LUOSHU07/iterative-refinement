@@ -64,3 +64,7 @@ An agent Skill that closes the loop: measurable goals → planned steps → exec
 - Codex CLI：`.codex/skills/iterative-refinement/`
 
 新会话中即可通过自然语言触发，例如："用迭代求精的方式帮我完成 XX，做完再自己检查几遍"。
+
+## 许可证
+
+Copyright (c) 2026 LUOSHU07。本仓库以木兰宽松许可证第 2 版（Mulan PSL v2）授权，见 [LICENSE](LICENSE)。
